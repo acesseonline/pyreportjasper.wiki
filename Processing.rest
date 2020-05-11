@@ -1,0 +1,21 @@
+Now lets process the report that we compile before:
+
+.. code-block:: python
+
+    # -*- coding: utf-8 -*-
+    import os
+    from pyreportjasper import JasperPy
+
+    def processing():
+        input_file = os.path.dirname(os.path.abspath(__file__)) + \
+                     '/examples/hello_world.jrxml'
+        output = os.path.dirname(os.path.abspath(__file__)) + '/output/examples'
+        jasper = JasperPy()
+        jasper.process(
+            input_file, output_file=output, format_list=["pdf", "rtf"])
+
+Now check the examples folder! :) Great right? You now have 2 files,
+``hello_world.pdf`` and ``hello_world.rtf``.
+
+Check the *API* of the ``compile`` and ``process`` functions in the file
+``pyreportjasper/jasperpy.py`` file.

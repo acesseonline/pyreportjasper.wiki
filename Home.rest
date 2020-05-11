@@ -1,0 +1,155 @@
+Reports for Python, with JasperReports and Jasperstarter.
+=======================================
+
+**Is using Linux servers?**
+
+Do not forget to grant permission 777 for the directory where is the
+package.
+
+Introduction
+------------
+
+This package aims to be a solution to compile and process JasperReports
+(.jrxml & .jasper files).
+
+Why?
+~~~~
+
+Did you ever had to create a good looking Invoice with a lot of fields
+for your great web app or desktop?
+
+I had to, and the solutions out there were not perfect. Generating
+*HTML* + *CSS* to make a *PDF*? WTF? That doesn't make any sense! :)
+
+Then I found **JasperReports** the best open source solution for
+reporting.
+
+What can I do with this?
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Well, everything. JasperReports is a powerful tool for **reporting** and
+**BI**.
+
+**From their website:**
+
+    The JasperReports Library is the world's most popular open source
+    reporting engine. It is entirely written in Java and it is able to
+    use data coming from any kind of data source and produce
+    pixel-perfect documents that can be viewed, printed or exported in a
+    variety of document formats including HTML, PDF, Excel, OpenOffice
+    and Word.
+
+It is recommended using `Jaspersoft
+Studio <http://community.jaspersoft.com/project/jaspersoft-studio>`__ to
+build your reports, connect it to your datasource (ex:JSON, XML, MySQL,
+POSTGRES, SQL Server), loop thru the results and output it to PDF, XLS,
+DOC, RTF, ODF, etc.
+
+*Some examples of what you can do:*
+
+-  Invoices
+-  Reports
+-  Listings
+
+Package to generate reports with
+`JasperReports <http://community.jaspersoft.com/project/jasperreports-library>`__
+library through
+`JasperStarter <https://bitbucket.org/cenote/jasperstarter/src>`__
+command-line tool.
+
+Requirements
+------------
+
+-  Java JDK 1.8
+-  Python `subprocess.run() <https://docs.python.org/3/library/subprocess.html>`__ function
+-  Maven
+
+No support
+------------
+.. image:: https://github.com/PyReportJasper/pyreportjasper/blob/master/docs/mongodb-not-supported.jpg
+
+Optional
+--------
+
+-  `Mysql JDBC <http://dev.mysql.com/downloads/connector/j/>`__ (if you
+   want to use database)
+-  `PostgreSQL JDBC <https://jdbc.postgresql.org/download.html>`__ (if
+   you want to use database)
+-  `SQL Server
+   JDBC <https://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11774>`__
+   (if you want to use database)
+-  `Oracle
+   JDBC <http://www.oracle.com/technetwork/apps-tech/jdbc-112010-090769.html>`__
+   (if you want to use database)
+-  `Jaspersoft
+   Studio <http://community.jaspersoft.com/project/jaspersoft-studio>`__
+   (to draw and compile your reports)
+
+Note
+~~~~
+
+-  The JDBC driver of your database should be place in the
+   ``pyreportjasper/jasperstarter/jdbc/`` directory.
+-  Using **pyreportjasper**, you can also access different types of data
+   sources, including CSV, JDBC, JSON, NoSQL, XML, or your own custom
+   data source.
+
+
+Java (JDK and JRE)
+~~~~~~~~~~~~~~~~~~
+
+Check if you already have Java installed:
+
+::
+
+    $ javac -version
+    javac version 1.8.0_101
+
+If you get:
+
+::
+
+    command not found: javac
+
+Then install it with: (Ubuntu/Debian)
+
+::
+
+    $ sudo apt-get install default-jdk
+
+To install on: (centOS/Fedora)
+
+::
+
+    # yum install java-1.8.0-openjdk.x86_64
+
+To install on windows visit the link->
+`JDK <http://www.oracle.com/technetwork/pt/java/javase/downloads/jdk8-downloads-2133151.html>`__
+and look for the most appropriate version for your system.
+
+Now run the ``javac -version`` again and check if the output is ok.
+
+Maven
+~~~~~~~~~~~~~~~~~~
+
+Check if you already have Maven installed:
+
+::
+
+    $ mvn -version
+    Maven home: /tmp/apache-maven-3.6.2
+
+If you get:
+
+::
+
+    command not found: mvn
+
+Then install it with: (Ubuntu/Debian)
+
+::
+
+    $ cd ~/Downloads
+    $ wget https://www-us.apache.org/dist/maven/maven-3/3.6.2/binaries/apache-maven-3.6.2-bin.tar.gz
+    $ tar -zxf apache-maven-3.6.2-bin.tar.gz /tmp/
+    $ sudo ln -s /tmp/apache-maven-3.6.2/bin/mvn /usr/local/bin/mvn

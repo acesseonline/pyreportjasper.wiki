@@ -1,0 +1,6 @@
+
+All tests are in in the ``test`` directory. To run them
+
+::
+
+    python setup.py test

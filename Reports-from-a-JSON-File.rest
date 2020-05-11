@@ -1,0 +1,63 @@
+See how easy it is to generate a report with a source an JSON file:
+
+.. code-block:: python
+
+    # -*- coding: utf-8 -*-
+    import os
+    from pyreportjasper import JasperPy
+
+    def json_to_pdf():
+        input_file = os.path.dirname(os.path.abspath(__file__)) + \
+                     '/examples/json.jrxml'
+
+        output = os.path.dirname(os.path.abspath(__file__)) + '/output/_Contacts'
+        json_query = 'contacts.person'
+
+        data_file = os.path.dirname(os.path.abspath(__file__)) + \
+            '/examples/contacts.json'
+
+        jasper = JasperPy()
+        jasper.process(
+            input_file,
+            output_file=output,
+            format_list=["pdf"],
+            parameters={},
+            db_connection={
+                'data_file': data_file,
+                'driver': 'json',
+                'json_query': json_query,
+            },
+            locale='en_US'  # LOCALE Ex.:(pt_BR, de_GE)
+        )
+
+        print('Result is the file below.')
+        print(output + '.pdf')
+
+**Note 3:**
+
+JasperReports can process JSON files using either the `original JSON DataSource
+<http://jasperreports.sourceforge.net/sample.reference/jsondatasource/index.html>`__
+or the `newer JSONQL Data Source
+<http://jasperreports.sourceforge.net/sample.reference/jsonqldatasource/index.html>`__.
+Refer to the JSONQL DataSource documentation for the differences. The example above
+uses the JSON DataSource. To use the enhanced capabilities of the JSONQL DataSource
+instead use:
+
+-   the ``jsonql.jrxml`` input file
+-   the ``jsonql`` driver setting
+-   the ``jsonql_query`` query setting
+
+by changing these three parts of the example:
+
+.. code-block:: python
+
+    ...
+        input_file = os.path.dirname(os.path.abspath(__file__)) + \
+                     '/examples/jsonql.jrxml'
+    ...
+            db_connection={
+    ...
+                'driver': 'jsonql',
+                'jsonql_query': json_query,
+            },
+

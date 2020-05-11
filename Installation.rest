@@ -1,0 +1,44 @@
+
+Install `PyPI <https://pypi.python.org/pypi/pyreportjasper>`__ if you
+don't have it.
+
+::
+
+    pip install pyreportjasper
+
+Using the code
+~~~~~~~~~~~~~~~
+
+Pyreport is actively developed in GitHub, where code is `always
+available <https://github.com/PyReportJasper/pyreportjasper>`__.
+
+You can clone the public repository:
+
+::
+
+    git clone git://github.com/PyReportJasper/pyreportjasper.git
+
+Download `tar
+file <https://github.com/PyReportJasper/pyreportjasper/tarball/master>`__:
+
+::
+
+    curl -OL https://github.com/PyReportJasper/pyreportjasper/tarball/master
+
+Or, Download the `zip
+file <https://github.com/PyReportJasper/pyreportjasper/zipball/master>`__:
+
+::
+
+    curl -OL https://github.com/PyReportJasper/pyreportjasper/zipball/master
+
+Unzip the downloaded file
+
+Navigate to the unzipped folder
+
+Once you have a copy of the code, you can easily include it in your
+Pytohn package, or install it in your site-packages directory:
+
+::
+
+    $ python setup.py install

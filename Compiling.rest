@@ -1,0 +1,20 @@
+First we need to compile our ``JRXML`` file into a ``JASPER`` binary
+file. We just have to do this one time.
+
+**Note 1:** You don't need to do this step if you are using *Jaspersoft
+Studio*. You can compile directly within the program.
+
+.. code-block:: python
+
+    # -*- coding: utf-8 -*-
+    import os
+    from pyreportjasper import JasperPy
+
+    def compiling():
+        input_file = os.path.dirname(os.path.abspath(__file__)) + \
+                     '/examples/hello_world.jrxml'
+        jasper = JasperPy()
+        jasper.compile(input_file)
+
+This commando will compile the ``hello_world.jrxml`` source file to a
+``hello_world.jasper`` file.

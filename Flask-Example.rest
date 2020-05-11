@@ -1,0 +1,47 @@
+
+Get parameters via URL and filter them if they are valid parameters for
+the *jrxml* file:
+
+After runnig you could visit
+http://localhost:5000/?myString=My%20Beautiful%20String&myInt=1&myDate=2017-01-01&this\_parameter=ignored
+
+.. code-block:: python
+
+    # -*- coding: utf-8 -*-
+    import os
+    from pyreportjasper import JasperPy
+    from flask import Flask, request, make_response
+
+
+    app = Flask(__name__)
+    input_file =  os.path.dirname(os.path.abspath(__file__)) + \
+                     '/examples/hello_world_params.jrxml'
+    jasper = JasperPy()
+
+
+    def compiling():
+        jasper.compile(input_file)
+
+    def processing():
+        output_file = os.path.dirname(os.path.abspath(__file__)) + '/output/examples'
+        jasper.process(input_file, output_file, format_list=["pdf"])
+
+
+    @app.route('/')
+    def my_route():
+
+      processing()
+
+      try:
+          with app.open_resource(os.path.dirname(os.path.abspath(__file__)) + '/output/examples/hello_world.pdf') as f:
+              content = f.read()
+          resposta = make_response(content)
+          resposta.headers['Content-Type'] = 'application/pdf; charset=utf-8'
+          resposta.headers['Content-Disposition'] = 'inline; filename=hello_world_params.pdf'
+          return resposta
+      except IOError:
+          return make_response("<h1>403 Forbidden</h1>", 403)
+
+    if __name__ == '__main__':
+        compiling()
+        app.run(host='0.0.0.0')
