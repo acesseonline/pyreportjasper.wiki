@@ -36,6 +36,43 @@ See how easy it is to generate a report with a source an JSON file:
         print('Result is the file below.')
         print(output + '.pdf')
 
+**Complex JSON:**
+
+.. code-block:: python
+
+    # -*- coding: utf-8 -*-
+    import os
+    from pyreportjasper import JasperPy
+
+    def json_to_pdf():
+        input_file = os.path.dirname(os.path.abspath(__file__)) + \
+                     '/examples/jsonql.jrxml'
+        output = os.path.dirname(os.path.abspath(__file__)) + '/output/_Contacts'
+        
+        data_file = os.path.dirname(os.path.abspath(__file__)) + \
+            '/examples/contacts.json'
+
+        jasper = JasperPy()
+        jasper.process_json(
+            input_file,
+            output_file=output,
+            format_list=["pdf"],
+            parameters={},
+            db_connection={
+                'data_file': data_file,
+                'driver': 'jsonql',
+                'json_query': 'contacts.person',
+                'json_locale': 'es_ES',
+                'json_date_pattern': 'yyyy-MM-dd',
+                'json_number_pattern': '#,##0.##'
+            },
+            locale='en_US'  # LOCALE Ex.:(pt_BR, de_GE)
+        )
+
+        print('Result is the file below.')
+        print(output + '.pdf')
+
+
 **Note 3:**
 
 JasperReports can process JSON files using either the `original JSON DataSource
