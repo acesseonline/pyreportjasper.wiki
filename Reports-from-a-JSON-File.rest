@@ -26,6 +26,9 @@ See how easy it is to generate a report with a source an JSON file:
                 'data_file': data_file,
                 'driver': 'json',
                 'json_query': json_query,
+                'json_locale': 'es_ES',
+                'json_date_pattern': 'yyyy-MM-dd',
+                'json_number_pattern': '#,##0.##'
             },
             locale='en_US'  # LOCALE Ex.:(pt_BR, de_GE)
         )
